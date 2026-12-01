@@ -1,13 +1,9 @@
 {
   "name": "hyperresearch",
   "version": "0.13.3",
-  "description": "Deep research skill for Claude Code. Bootstraps the hyperresearch CLI and hands off to its 16-step research pipeline with a persistent, searchable source vault.",
-  "author": {
-    "name": "Jordan Gibbs",
-    "url": "https://github.com/jordan-gibbs"
-  },
-  "homepage": "https://github.com/jordan-gibbs/hyperresearch",
-  "repository": "https://github.com/jordan-gibbs/hyperresearch",
+  "description": "Deep research harness for Claude Code (Rust edition). Single native binary with a 16-step research pipeline, SQLite + FTS5 vault, MCP server, and local web UI.",
+  "homepage": "https://github.com/gogibeta/hyperresearch-rust",
+  "repository": "https://github.com/gogibeta/hyperresearch-rust",
   "license": "MIT",
-  "keywords": ["deep-research", "research", "claude-code", "codex", "agent-skills", "skill", "citations", "research-agent", "literature-review"]
+  "keywords": ["deep-research", "research", "rust", "claude-code", "codex", "agent-skills", "citations", "literature-review"]
 }
