@@ -1,57 +1,18 @@
-name: Publish to PyPI
+name: Release
 
 on:
   push:
     tags:
-      - "v*"
-  release:
-    types: [published]
-  workflow_dispatch:
-
-permissions:
-  contents: read
+      - 'v*'
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.13"
-
-      - name: Install test and build tools
-        run: pip install -e ".[dev]" build
-
-      - name: Lint
-        run: ruff check src/ tests/
-
-      - name: Test
-        run: pytest tests/ -v
-
-      - name: Build package
-        run: python -m build
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: dist
-          path: dist/
-
-  publish:
-    needs: build
-    runs-on: ubuntu-latest
-    environment: pypi
-    permissions:
-      id-token: write
-
-    steps:
-      - name: Download artifact
-        uses: actions/download-artifact@v8
-        with:
-          name: dist
-          path: dist/
-
-      - name: Publish to PyPI
-        uses: pypa/gh-action-pypi-publish@release/v1
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build release binaries
+        run: cargo build --release
+      - name: Package artifacts
+        run: |
+          tar -czf hyperresearch-linux-x86_64.tar.gz -C target/release hyperresearch hpr

@@ -1,1 +1,0 @@
-"""Bundled skills for hyperresearch."""

@@ -1,34 +1,5 @@
-__pycache__/
-*.py[cod]
-*.egg-info/
-dist/
-build/
-.venv/
-.idea/
-*.db
-.hyperresearch/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-*.egg
+/target
+*.db-wal
+*.db-shm
+.DS_Store
 .env
-bench/
-codex_bench/*
-!codex_bench/harness.py
-!codex_bench/README.md
-draco-bench/
-
-# Agent install outputs — generated per-user by `hyperresearch install`.
-# These files contain absolute paths resolved to the installing user's
-# Python environment. NEVER commit them. The authoritative versions live
-# in src/hyperresearch/skills/ (skills) and src/hyperresearch/core/hooks.py
-# (agent templates).
-.claude/
-CLAUDE.md
-AGENTS.md
-GEMINI.md
-
-# Per-vault research output
-research/
-
-.knack/

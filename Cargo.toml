@@ -1,0 +1,56 @@
+[package]
+name = "hyperresearch"
+version = "0.13.3"
+edition = "2021"
+description = "Rust harness for disciplined, adversarially-audited deep research with full provenance."
+license = "MIT"
+repository = "https://github.com/gogibeta/hyperresearch-rust"
+keywords = ["research", "knowledge-base", "wiki", "llm", "markdown", "cli", "agent", "zettelkasten"]
+categories = ["command-line-utilities", "text-processing"]
+
+[lib]
+name = "hyperresearch"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hyperresearch"
+path = "src/bin/hyperresearch.rs"
+
+[[bin]]
+name = "hpr"
+path = "src/bin/hpr.rs"
+
+[dependencies]
+anyhow = "1.0"
+axum = "0.7"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive", "env"] }
+dirs = "5.0"
+glob = "0.3"
+hex = "0.4"
+html-escape = "0.2"
+minijinja = { version = "2.5", features = ["custom_syntax"] }
+notify = "6.1"
+pulldown-cmark = "0.12"
+regex = "1.11"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "gzip", "brotli", "deflate"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+scraper = "0.21"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+sha2 = "0.10"
+tokio = { version = "1.41", features = ["full"] }
+toml = "0.8"
+unicode-normalization = "0.1"
+url = "2.5"
+uuid = { version = "1.11", features = ["v4"] }
+walkdir = "2.5"
+
+[dev-dependencies]
+tempfile = "3.14"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
